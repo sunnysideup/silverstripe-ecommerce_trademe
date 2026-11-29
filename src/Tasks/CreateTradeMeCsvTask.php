@@ -65,8 +65,9 @@ class CreateTradeMeCsvTask extends BuildTask
 
     /**
      * @var bool
+     * @config
      */
-    protected bool $enabled = true;
+    private static bool $is_enabled = true;
 
     /**
      * @inherit
@@ -153,7 +154,7 @@ class CreateTradeMeCsvTask extends BuildTask
     {
         $list = $this->getBestImages($product);
 
-        return empty($list) ? '' : array_shift($list);
+        return $list === [] ? '' : array_shift($list);
     }
 
     public function getBestImages($product): array
@@ -193,7 +194,7 @@ class CreateTradeMeCsvTask extends BuildTask
 
         $products = TradeMeAssignProductController::base_list()
             ->filter(['ID' => $this->getIDsOfProducts()])
-            ->sort('InternalItemID')
+            ->sort(['InternalItemID' => 'ASC'])
         ;
         $this->output('There are ' . $products->count() . ' potential products to be listed on TradeMe.', 'good');
         foreach ($products as $product) {
@@ -215,9 +216,7 @@ class CreateTradeMeCsvTask extends BuildTask
                 ++$countForReal;
             }
             if (! empty($data['HasError'])) {
-                if (! isset($data['HasError'])) {
-                    $data['HasError'] = 'Unknown Error';
-                }
+                $data['HasError'] ??= 'Unknown Error';
                 $this->output('Error: ' . $data['ErrorMessage'], 'bad');
             }
             $array[] = $innerArray;
@@ -290,25 +289,12 @@ class CreateTradeMeCsvTask extends BuildTask
 
     protected function output(string $msg, ?string $style = '')
     {
-        switch ($style) {
-            case 'good':
-            case 'created':
-                $colour = 'green';
-
-                break;
-            case 'info':
-            case 'obsolete':
-                $colour = 'orange';
-
-                break;
-            case 'bad':
-            case 'deleted':
-                $colour = 'red';
-
-                break;
-            default:
-                $colour = 'black';
-        }
+        $colour = match ($style) {
+            'good', 'created' => 'green',
+            'info', 'obsolete' => 'orange',
+            'bad', 'deleted' => 'red',
+            default => 'black',
+        };
         $msg = '<div style="color: ' . $colour . ';">' . $msg . '</div>';
         if ($this->verbose) {
             echo $msg;

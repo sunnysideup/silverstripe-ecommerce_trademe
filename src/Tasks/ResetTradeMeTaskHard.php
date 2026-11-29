@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\EcommerceTrademe\Tasks;
 
 use SilverStripe\Core\Environment;
@@ -16,8 +18,9 @@ class ResetTradeMeTaskHard extends BuildTask
 {
     /**
      * @var bool
+     * @config
      */
-    protected bool $enabled = false;
+    private static bool $is_enabled = false;
 
     /**
      * @inherit

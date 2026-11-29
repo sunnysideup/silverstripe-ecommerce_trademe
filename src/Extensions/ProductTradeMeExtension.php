@@ -194,7 +194,8 @@ class ProductTradeMeExtension extends Extension
 
         //limit
         if ($checkLimit) {
-            $limit = $limit = Config::inst()->get(ProductTradeMeExtension::class, 'trade_me_title_description_limit');
+            $limit = Config::inst()->get(ProductTradeMeExtension::class, 'trade_me_title_description_limit');
+            $limit = $limit;
             $result = substr((string) $result, 0, $limit - 1);
         }
 
