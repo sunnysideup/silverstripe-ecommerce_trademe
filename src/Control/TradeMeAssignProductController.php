@@ -21,6 +21,8 @@ class TradeMeAssignProductController extends TradeMeAssignGroupController
      */
     private static $url_segment = 'tradmeadmin/set-trade-me-products';
 
+    protected $productGroup;
+
     private static $product_filter = [];
 
     private static $template = 'TradeMeAssignProductController_Content';

@@ -41,7 +41,7 @@ class ResetTradeMeTask extends BuildTask
     {
         Environment::increaseTimeLimitTo(600);
         foreach (['', '_Live'] as $extension) {
-            DB::query('Update "Product' . $extension . '" SET ShowOnTradeMe = \'follow category\' WHERE ShowOnTradeMe !== \'always\' AND AlwaysShowOnTradeMe <> 1;');
+            DB::query('Update "Product' . $extension . '" SET ShowOnTradeMe = \'follow category\' WHERE ShowOnTradeMe <> \'always\' AND AlwaysShowOnTradeMe <> 1;');
         }
 
         return Command::SUCCESS;
