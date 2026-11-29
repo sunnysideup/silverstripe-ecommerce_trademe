@@ -90,7 +90,7 @@ class ProductTradeMeExtension extends Extension
                         $this->getOwner()->dbObject('ShowOnTradeMe')->enumValues()
                     ),
                     TradeMeCategories::categories_field(),
-                    TradeMeCategories::calculated_categories_field($this->owner),
+                    TradeMeCategories::calculated_categories_field($this->getOwner()),
                     UploadField::create('TradeMeImage', 'TradeMeImage')
                         ->setDescription('Recommended is a minimum size of 800px wide by 600px high.')
                         ->setFolderName('trade-me-product-images'),
@@ -115,7 +115,7 @@ class ProductTradeMeExtension extends Extension
      */
     public function getCalculatedTradeMeCategory(): int
     {
-        $parent = $this->owner;
+        $parent = $this->getOwner();
         while ($parent) {
             if ($parent instanceof ProductGroup) {
                 $id = $parent->getCalculatedTradeMeCategory();
