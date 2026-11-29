@@ -4,7 +4,8 @@ namespace Sunnysideup\EcommerceTrademe\Extensions;
 
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\TextareaField;
-use SilverStripe\ORM\DataExtension;
+
+use SilverStripe\Core\Extension;
 use Sunnysideup\EcommerceTrademe\Api\TradeMeGenericCmsFieldsProvider;
 
 /**
@@ -12,15 +13,7 @@ use Sunnysideup\EcommerceTrademe\Api\TradeMeGenericCmsFieldsProvider;
  * class specifically for this ecommerce module.
  */
 
-/**
- * ### @@@@ START REPLACEMENT @@@@ ###
- * WHY: automated upgrade
- * OLD:  extends DataExtension (ignore case)
- * NEW:  extends DataExtension (COMPLEX)
- * EXP: Check for use of $this->anyVar and replace with $this->anyVar[$this->getOwner()->ID] or consider turning the class into a trait
- * ### @@@@ STOP REPLACEMENT @@@@ ###.
- */
-class EcommerceConfigTradeMeExtension extends DataExtension
+class EcommerceConfigTradeMeExtension extends Extension
 {
     private static $db = [
         'TradeMeIntro' => 'Varchar(255)',

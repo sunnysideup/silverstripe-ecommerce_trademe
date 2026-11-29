@@ -6,7 +6,11 @@ use SilverStripe\Control\Director;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Environment;
 use SilverStripe\Dev\BuildTask;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
 use SilverStripe\ORM\DB;
+use Symfony\Component\Console\Input\InputOption;
 use Sunnysideup\EcommerceTrademe\Api\CsvFunctionality;
 use Sunnysideup\EcommerceTrademe\Control\TradeMeAssignProductController;
 
@@ -62,17 +66,17 @@ class CreateTradeMeCsvTask extends BuildTask
     /**
      * @var bool
      */
-    protected $enabled = true;
+    protected bool $enabled = true;
 
     /**
      * @inherit
      */
-    protected $title = 'Build CSV for trade me';
+    protected string $title = 'Build CSV for trade me';
 
     /**
      * @inherit
      */
-    protected $description = 'Builds a CSV with all information required for trademe to create listings';
+    protected static string $description = 'Builds a CSV with all information required for trademe to create listings';
 
     /**
      * @var bool
@@ -118,15 +122,17 @@ class CreateTradeMeCsvTask extends BuildTask
         return $this->html;
     }
 
-    /**
-     * Run.
-     *
-     * @param mixed $request
-     */
-    public function run($request)
+    public function getOptions(): array
+    {
+        return [
+            new InputOption('details', null, InputOption::VALUE_NONE, 'Show all details on screen'),
+        ];
+    }
+
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         Environment::increaseTimeLimitTo(600);
-        $this->debug = empty($_GET['details']) ? false : true;
+        $this->debug = (bool) $input->getOption('details');
         if (! $this->debug) {
             $this->output('<h4>Add ?details=1 to your URL to see all the details on screen...</h4>');
         }
@@ -139,6 +145,8 @@ class CreateTradeMeCsvTask extends BuildTask
         if (Director::isLive()) {
             $this->output('<h1>NEXT: <a href="/dev/tasks/ExportToTradeMeTask/">Export data to to TradeMe</a></h1>');
         }
+
+        return Command::SUCCESS;
     }
 
     public function getBestImage($product): string

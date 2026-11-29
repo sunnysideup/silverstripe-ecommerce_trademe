@@ -1,4 +1,5 @@
-SilverStripe\ORM\DatabaseAdmin:
+
+SilverStripe\Dev\Command\DbBuild:
   classname_value_remapping:
     CsvFunctionality: Sunnysideup\EcommerceTrademe\Api\CsvFunctionality
     TradeMeCategories: Sunnysideup\EcommerceTrademe\Api\TradeMeCategories
