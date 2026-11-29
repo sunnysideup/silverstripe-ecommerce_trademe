@@ -5,14 +5,6 @@ namespace Sunnysideup\EcommerceTrademe\Extensions;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\OptionsetField;
 
-/**
-  * ### @@@@ START REPLACEMENT @@@@ ###
-  * WHY: automated upgrade
-  * OLD: SilverStripe\ORM\DataExtension
-  * NEW: SilverStripe\Core\Extension ...  (COMPLEX)
-  * EXP: Removed deprecated class SilverStripe\ORM\DataExtension - subclass SilverStripe\Core\Extension instead. See: https://docs.silverstripe.org/en/6/changelogs/6.0.0/
-  * ### @@@@ STOP REPLACEMENT @@@@ ###
-  */
 use SilverStripe\Core\Extension;
 use SilverStripe\Versioned\Versioned;
 use Sunnysideup\Ecommerce\Pages\ProductGroup;
@@ -24,15 +16,7 @@ use Sunnysideup\EcommerceTrademe\Api\TradeMeGenericCmsFieldsProvider;
  * It contains functions for versioning child products.
  */
 
-/**
- * ### @@@@ START REPLACEMENT @@@@ ###
- * WHY: automated upgrade
- * OLD:  extends DataExtension (ignore case)
- * NEW:  extends DataExtension (COMPLEX)
- * EXP: Check for use of $this->anyVar and replace with $this->anyVar[$this->getOwner()->ID] or consider turning the class into a trait
- * ### @@@@ STOP REPLACEMENT @@@@ ###.
- */
-class ProductGroupTradeMeExtension extends DataExtension
+class ProductGroupTradeMeExtension extends Extension
 {
     private static $db = [
         'TradeMeCategoryID' => 'Int',
@@ -53,9 +37,9 @@ class ProductGroupTradeMeExtension extends DataExtension
                         Careful - saving this will also change the value for any underlying categories.
                         <br />E.g. If you set this value for Vegetables, it will also apply to Brocoli'),
                     TradeMeCategories::categories_field(),
-                    TradeMeCategories::calculated_categories_field($this->owner),
+                    TradeMeCategories::calculated_categories_field($this->getOwner()),
                 ],
-                TradeMeGenericCmsFieldsProvider::get_fields($this->owner, true)
+                TradeMeGenericCmsFieldsProvider::get_fields($this->getOwner(), true)
             )
         );
     }
@@ -67,7 +51,7 @@ class ProductGroupTradeMeExtension extends DataExtension
 
     public function getCalculatedTradeMeCategory(): int
     {
-        $parent = $this->owner;
+        $parent = $this->getOwner();
         while ($parent) {
             if ($parent->TradeMeCategoryID) {
                 return $parent->TradeMeCategoryID;
