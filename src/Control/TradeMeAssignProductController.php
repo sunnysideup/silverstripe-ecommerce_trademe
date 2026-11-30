@@ -9,7 +9,6 @@ use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\OptionsetField;
 use SilverStripe\Forms\ReadonlyField;
 use SilverStripe\ORM\DataList;
-use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\FieldType\DBField;
 use Sunnysideup\Ecommerce\Pages\Product;
 use Sunnysideup\Ecommerce\Pages\ProductGroup;
@@ -21,6 +20,8 @@ class TradeMeAssignProductController extends TradeMeAssignGroupController
      * @var string
      */
     private static $url_segment = 'tradmeadmin/set-trade-me-products';
+
+    protected $productGroup;
 
     private static $product_filter = [];
 
@@ -35,7 +36,7 @@ class TradeMeAssignProductController extends TradeMeAssignGroupController
 
     public function Form()
     {
-        $fields = new FieldList();
+        $fields = FieldList::create();
         $list = $this->getListForForm();
         foreach ($list as $product) {
             $name = '___PRODUCT___' . $product->ID;
@@ -77,7 +78,7 @@ class TradeMeAssignProductController extends TradeMeAssignGroupController
 
         $actions = $this->getFormActions();
 
-        return new Form($this, 'Form', $fields, $actions);
+        return Form::create($this, 'Form', $fields, $actions);
     }
 
     public static function base_list(): DataList
@@ -117,7 +118,7 @@ class TradeMeAssignProductController extends TradeMeAssignGroupController
      * @param array $data
      * @param Form  $form
      */
-    public function saveInner($data, $form)
+    protected function saveInner($data, $form)
     {
         $updateCount = 0;
         foreach ($data as $key => $value) {
@@ -149,7 +150,7 @@ class TradeMeAssignProductController extends TradeMeAssignGroupController
 
     protected function getListProductsOnTradeMeOptions(): array
     {
-        return DataObject::get_one(Product::class)->dbObject('ShowOnTradeMe')->enumValues();
+        return Product::get()->setUseCache(true)->first()->dbObject('ShowOnTradeMe')->enumValues();
     }
 
     protected function getListForFormInner(): DataList

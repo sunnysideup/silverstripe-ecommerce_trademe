@@ -43,11 +43,7 @@ class TradeMeCategories extends ModelData
 
     public static function categories_field()
     {
-        return new DropdownField(
-            'TradeMeCategoryID',
-            'TradeMe Category',
-            TradeMeCategories::get_categories()
-        );
+        return DropdownField::create('TradeMeCategoryID', 'TradeMe Category', TradeMeCategories::get_categories());
     }
 
     public static function calculated_categories_field($object)

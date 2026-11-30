@@ -16,7 +16,6 @@ use SilverStripe\Forms\ReadonlyField;
 
 use SilverStripe\Model\List\ArrayList;
 use SilverStripe\ORM\DataList;
-use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\Model\List\PaginatedList;
 use SilverStripe\Security\Group;
@@ -114,7 +113,7 @@ class TradeMeAssignGroupController extends Controller implements PermissionProvi
 
     public function Form()
     {
-        $fields = new FieldList();
+        $fields = FieldList::create();
         $fieldListSortable = [];
         $options = $this->getListProductsOnTradeMeOptions();
         foreach ($this->getListForForm() as $group) {
@@ -128,7 +127,7 @@ class TradeMeAssignGroupController extends Controller implements PermissionProvi
                 $breadcrumb = $group->Breadcrumbs();
                 $breadcrumbRaw = $breadcrumb->RAW();
                 $breadcrumbClean = strip_tags($breadcrumbRaw);
-                $fieldListSortable[$breadcrumbClean] = new CompositeField();
+                $fieldListSortable[$breadcrumbClean] = CompositeField::create();
                 $fieldListSortable[$breadcrumbClean]->push(
                     OptionsetField::create(
                         'ListProductsOnTradeMe' . $name,
@@ -167,7 +166,7 @@ class TradeMeAssignGroupController extends Controller implements PermissionProvi
 
         $actions = $this->getFormActions();
 
-        return new Form($this, 'Form', $fields, $actions);
+        return Form::create($this, 'Form', $fields, $actions);
     }
 
     public function Title()
@@ -269,11 +268,12 @@ class TradeMeAssignGroupController extends Controller implements PermissionProvi
             return Security::permissionFailure($this);
         }
         $this->setGetParams();
+        return null;
     }
 
     protected function getListProductsOnTradeMeOptions(): array
     {
-        return DataObject::get_one(ProductGroup::class)->dbObject('ListProductsOnTradeMe')->enumValues();
+        return ProductGroup::get()->setUseCache(true)->first()->dbObject('ListProductsOnTradeMe')->enumValues();
     }
 
     protected function setGetParams()
@@ -306,10 +306,7 @@ class TradeMeAssignGroupController extends Controller implements PermissionProvi
 
     protected function getFormActions(): FieldList
     {
-        return new FieldList(
-            FormAction::create('save', 'Save Changes'),
-            FormAction::create('saveandexport', 'Save and Start Upload Process ...')
-        );
+        return FieldList::create(FormAction::create('save', 'Save Changes'), FormAction::create('saveandexport', 'Save and Start Upload Process ...'));
     }
 
     protected function getHiddenFields(): array

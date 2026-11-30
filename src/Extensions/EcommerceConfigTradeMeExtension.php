@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\EcommerceTrademe\Extensions;
 
 use SilverStripe\Forms\FieldList;

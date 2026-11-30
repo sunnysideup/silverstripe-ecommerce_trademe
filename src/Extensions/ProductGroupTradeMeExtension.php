@@ -70,17 +70,11 @@ class ProductGroupTradeMeExtension extends Extension
     public function updateChildGroupsForTradeMe()
     {
         $myValue = $this->getOwner()->ListProductsOnTradeMe;
-        switch ($myValue) {
-            case 'none':
-            case 'all':
-                $hasUpdate = true;
-
-                break;
-            case 'some':
-            default:
-                //do nothing
-                $hasUpdate = false;
-        }
+        $hasUpdate = match ($myValue) {
+            'none', 'all' => true,
+            //do nothing
+            default => false,
+        };
         if (true === $hasUpdate) {
             $children = ProductGroup::get()->filter(['ParentID' => $this->getOwner()->ID]);
             foreach ($children as $child) {
