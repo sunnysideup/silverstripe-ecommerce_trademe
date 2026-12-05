@@ -8,13 +8,13 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/ecommerce_trademe/d/monthly)](https://packagist.org/packages/sunnysideup/ecommerce_trademe)
 
 
-## Documentation
+## TL;DR
 
+For more information, please contact nicolaas @ sunnyside up.co.nz.  We have done some work on this.
 
-
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/ecommerce_trademe/classes.xhtml)
+### Outstanding issues (Silverstripe 6 review)
+- src/Tasks/CreateTradeMeCsvTask.php: still tells users "Add ?details=1 to your URL" and links to old task URL; message needs updating for SS6 task runner (minor).
+- whole module: not smoke-tested on an SS6 install (`dev/build`, controllers, templates) (minor).
 
 
 ## Requirements
